@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="儿童15领域行为观察与评分参考工具，供家长整理日常观察，不作医学诊断。">
+  <title>儿童15领域行为观察与评分参考工具</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header"><div class="header-inner"><span class="brand">15领域行为观察</span><span class="privacy-pill">仅在本机填写</span></div></header>
+  <main id="app" class="shell">
+    <section id="start-view" class="view">
+      <div class="hero">
+        <p class="eyebrow">家长日常观察参考</p>
+        <h1>儿童15领域行为观察<br>与评分参考工具</h1>
+        <p class="lead">不是15道“凭感觉选”的简单题。每个领域均提供4级行为说明、家庭场景和选择提醒，帮助你更有依据地整理最近一个月的表现。</p>
+        <div class="facts"><span>共15个领域</span><span>约8–12分钟</span><span>生成完整明细</span></div>
+      </div>
+
+      <div class="notice boundary"><strong>使用边界</strong><p>这是家长自填的观察参考。正式评定通常需要结合直接行为观察、发育情况和专业判断；本结果不能诊断或排除孤独症及其他发育问题。</p></div>
+
+      <form id="start-form" novalidate>
+        <div class="card required-card">
+          <h2>先完成3项必填信息 <span class="required-badge">必填</span></h2>
+          <p class="muted">不填写姓名、电话等身份信息。答案只保留在当前页面内存中，不会上传；关闭或刷新页面后清除。</p>
+          <label class="field" data-field="ageMonths">儿童月龄（24–216月）<span class="required-mark">必填</span><input name="ageMonths" type="number" min="24" max="216" inputmode="numeric" placeholder="例如：48"><span class="error" data-error="ageMonths"></span></label>
+          <label class="field" data-field="relationship">填写人与儿童的关系 <span class="required-mark">必填</span><select name="relationship"><option value="">请选择</option><option>妈妈</option><option>爸爸</option><option>祖辈</option><option>其他主要照护者</option></select><span class="error" data-error="relationship"></span></label>
+          <fieldset data-field="observedMonth"><legend>是否已持续观察孩子至少一个月？ <span class="required-mark">必填</span></legend><div class="choice-row"><label><input type="radio" name="observedMonth" value="yes">是</label><label><input type="radio" name="observedMonth" value="no">否</label></div><span class="error" data-error="observedMonth"></span></fieldset>
+        </div>
+
+        <div class="card safety-card">
+          <h2>不计分的安全询问</h2>
+          <p class="muted">以下内容不进入总分，只用于在报告中给出更稳妥的优先提醒。</p>
+          <fieldset><legend>近期是否出现已经会的语言、互动或生活能力明显退步？</legend><div class="choice-row"><label><input type="radio" name="regression" value="yes">是</label><label><input type="radio" name="regression" value="no">否</label><label><input type="radio" name="regression" value="unsure">不确定</label></div></fieldset>
+          <fieldset><legend>是否持续像没听见、对名字或声音反应不稳定？</legend><div class="choice-row"><label><input type="radio" name="hearingConcern" value="yes">是</label><label><input type="radio" name="hearingConcern" value="no">否</label><label><input type="radio" name="hearingConcern" value="unsure">不确定</label></div></fieldset>
+          <fieldset><legend>近期是否出现自伤行为？</legend><div class="choice-row"><label><input type="radio" name="selfInjury" value="yes">是</label><label><input type="radio" name="selfInjury" value="no">否</label><label><input type="radio" name="selfInjury" value="unsure">不确定</label></div></fieldset>
+          <fieldset><legend>近期是否出现走失、突然冲向马路或其他危险区域？</legend><div class="choice-row"><label><input type="radio" name="elopement" value="yes">是</label><label><input type="radio" name="elopement" value="no">否</label><label><input type="radio" name="elopement" value="unsure">不确定</label></div></fieldset>
+          <fieldset><legend>近期是否反复吞食非食物物品？</legend><div class="choice-row"><label><input type="radio" name="pica" value="yes">是</label><label><input type="radio" name="pica" value="no">否</label><label><input type="radio" name="pica" value="unsure">不确定</label></div></fieldset>
+        </div>
+        <div class="start-action">
+          <p class="required-status">已完成 <strong id="required-progress">0/3</strong> 项必填信息</p>
+          <p id="start-error-summary" class="start-error-summary" role="alert" aria-live="assertive" hidden></p>
+          <button class="primary full" type="submit">开始逐项观察</button>
+        </div>
+      </form>
+    </section>
+
+    <section id="question-view" class="view" hidden>
+      <div class="progress-meta"><button id="exit-button" class="text-button" type="button">退出</button><span id="progress-text"></span></div>
+      <div class="progress-track"><span id="progress-bar"></span></div>
+      <article class="question-card">
+        <p id="question-number" class="eyebrow"></p><h1 id="question-title"></h1><p id="question-focus" class="lead small"></p>
+        <div class="scene-box"><strong>回忆这些日常场景</strong><ul id="scene-list"></ul></div>
+        <fieldset class="levels"><legend>选择最接近最近一个月通常表现的一项</legend><div id="level-options"></div></fieldset>
+        <details class="tip"><summary>拿不准怎么选？</summary><p id="selection-tip"></p></details>
+      </article>
+      <div class="sticky-actions"><button id="prev-button" class="secondary" type="button">上一项</button><button id="next-button" class="primary" type="button">下一项</button></div>
+      <p id="question-error" class="error center" role="alert"></p>
+    </section>
+
+    <section id="review-view" class="view" hidden>
+      <p class="eyebrow">提交前复核</p><h1>看看选择是否符合通常表现</h1><p class="lead small">点击任意一项可返回修改。全部完成后再生成报告。</p>
+      <div id="high-score-reminder" class="notice attention" hidden>你选择了多项最高等级。请确认依据的是最近一个月的通常表现，而不是一次特别事件。</div>
+      <div id="review-list" class="review-list"></div>
+      <div class="stack-actions"><button id="back-to-questions" class="secondary full" type="button">返回最后一项</button><button id="generate-result" class="primary full" type="button">生成观察报告</button></div>
+      <p id="review-error" class="error center" role="alert"></p>
+    </section>
+
+    <section id="result-view" class="view" hidden>
+      <div class="report-header"><div><p class="eyebrow">家长观察报告</p><h1>15领域观察结果</h1></div></div>
+      <div id="safety-notices"></div>
+      <div class="score-card"><div><span>本次总分</span><strong id="result-score"></strong><small>/ 60</small></div><div><h2 id="result-band-title"></h2><p id="result-band-text"></p></div></div>
+      <div class="notice boundary report-boundary"><strong>请和分数一起阅读</strong><p>这是家长根据日常表现填写的参考结果。正式评定通常需要结合直接观察、发育情况和专业判断，本结果不能诊断或排除孤独症及其他发育问题。</p></div>
+      <section><h2>优先回看的领域</h2><p class="muted">以下是本次得分相对较高的3项，用于帮助整理观察，不代表疾病排序。</p><div id="top-domains" class="top-grid"></div></section>
+      <section><h2>完整15项明细</h2><div id="result-details" class="result-details"></div></section>
+      <div class="report-meta"><span id="report-date"></span><span id="report-profile"></span></div>
+      <div class="stack-actions print-hide"><button id="edit-answers" class="secondary full" type="button">修改答案</button><button id="reset-button" class="danger-link full" type="button">重新测评</button></div>
+    </section>
+  </main>
+  <footer class="site-footer">本店原创内容整理 · 仅供家长日常观察参考</footer>
+  <script src="app.bundle.js"></script>
+</body>
+</html>
